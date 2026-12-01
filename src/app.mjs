@@ -2,6 +2,7 @@ import {templates} from "./catalog.mjs";
 import {normalizeConfig} from "./config.mjs";
 import {createViewer} from "./renderer.mjs";
 function boot(){
+ const search=document.querySelector("[data-search-form]");if(search){const input=search.elements.q,items=[...document.querySelectorAll("[data-search-list] li")],count=document.querySelector("[data-search-count]");const filter=()=>{const terms=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);for(const item of items)item.hidden=!terms.every(term=>item.dataset.searchTerms.toLowerCase().includes(term));count.textContent=items.filter(item=>!item.hidden).length+" matching destinations";};input.value=(new URLSearchParams(location.search).get("q")||"").slice(0,100);search.addEventListener("submit",e=>{e.preventDefault();filter();});input.addEventListener("input",filter);filter();}
  const all=[...document.querySelectorAll("[data-viewer]")];
  const templateFor=id=>templates.find(t=>t.id===id);
  const defaultConfig=t=>normalizeConfig({templateId:t.id,businessName:"Example "+t.name,accent:"#f24208",modules:t.modules},templates);
