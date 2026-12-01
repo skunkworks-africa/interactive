@@ -20,9 +20,10 @@ try{
    assert.deepEqual(errors,[]);await p.close();
   }
  }
- const p=await browser.newPage();
+ const searchPage=await browser.newPage();await searchPage.goto(origin+"/search/?q=spaza",{waitUntil:"networkidle"});assert.ok(await searchPage.locator("[data-search-list] li:not([hidden])").count()>0);assert.match(await searchPage.locator("[data-search-list] li:not([hidden])").first().textContent(),/retail/i);await searchPage.locator("#site-search").fill("zzzz-no-matches");assert.equal(await searchPage.locator("[data-search-list] li:not([hidden])").count(),0);await searchPage.close();
+ const p=await browser.newPage({reducedMotion:"reduce"});
  await p.goto(origin+"/industries/estate-management/",{waitUntil:"networkidle"});
- assert.match(await p.locator("[data-render-mode]").textContent(),/WebGL/,"Software WebGL must render");
+ assert.match(await p.locator("[data-render-mode]").textContent(),/WebGL/,"Software WebGL must render");assert.ok(await p.locator("[data-motion]").isDisabled());assert.ok(await p.getByRole("navigation",{name:"Breadcrumb"}).getByRole("link",{name:"Industries"}).isVisible());
  const supported=await p.evaluate(()=>{const c=document.querySelector("[data-scene-gl]"),gl=c.getContext("webgl"),ext=gl.getExtension("WEBGL_lose_context");if(!ext)return false;window.testLoss=ext;return true;});
  assert.ok(supported,"Context-loss extension required for this regression");
  await p.locator("[data-asset-list] button").nth(1).click();await p.evaluate(()=>window.testLoss.loseContext());
@@ -31,6 +32,7 @@ try{
  await p.locator("[data-asset-list] button").nth(2).click();await p.evaluate(()=>window.testLoss.restoreContext());
  await p.waitForFunction(()=>document.querySelector("[data-render-mode]").textContent.startsWith("Interactive WebGL"));
  assert.match(await p.locator("[data-asset-detail]").textContent(),/Parking lighting/);await p.close();
+ const animated=await browser.newPage({reducedMotion:"no-preference"});await animated.goto(origin+"/industries/local-retail/",{waitUntil:"networkidle"});const motionButton=animated.locator("[data-motion]");await motionButton.waitFor({state:"visible"});if(await motionButton.getAttribute("aria-pressed")==="true")await motionButton.click();await motionButton.click();assert.equal(await motionButton.getAttribute("aria-pressed"),"true");await motionButton.click();assert.equal(await motionButton.getAttribute("aria-pressed"),"false");await animated.close();
  const fallback=await browser.newPage();await fallback.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type==="webgl"?null:original.call(this,type,...args);};});
  await fallback.goto(origin+"/industries/logistics/",{waitUntil:"networkidle"});assert.equal(await fallback.locator("[data-scene-svg]").isVisible(),true);await fallback.locator("[data-asset-list] button").nth(1).click();assert.match(await fallback.locator("[data-asset-detail]").textContent(),/Transit vehicle/);await fallback.close();
  const nojs=await browser.newPage({javaScriptEnabled:false});await nojs.goto(origin+"/builder/");assert.equal(await nojs.locator("[data-scene-svg]").isVisible(),true);assert.equal(await nojs.locator("#business-name").isDisabled(),true);await nojs.close();

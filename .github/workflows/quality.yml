@@ -79,3 +79,7 @@ jobs:
           grep -q 'data-viewer' /tmp/retail.html
           curl -fsSL https://interactive.skunkworks.africa/sitemap.xml -o /tmp/sitemap.xml
           grep -q 'https://interactive.skunkworks.africa/industries/local-retail/' /tmp/sitemap.xml
+          curl -fsSL https://interactive.skunkworks.africa/assets/favicon-black.png -o /tmp/favicon.png
+          test -s /tmp/favicon.png
+          curl -fsSL https://interactive.skunkworks.africa/search-index.json -o /tmp/search-index.json
+          grep -q 'local-retail' /tmp/search-index.json
