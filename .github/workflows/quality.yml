@@ -20,6 +20,10 @@ jobs:
           node-version: '24'
       - run: npm test
       - run: npm run build
+        env:
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
       - run: npm run check
       - name: Install pinned browser test dependency
         run: |
@@ -65,21 +69,32 @@ jobs:
       - name: Deploy tested website
         id: publish
         uses: actions/deploy-pages@v4
-      - name: Verify public website and metadata
-        shell: bash
-        run: |
-          set -euo pipefail
-          for attempt in $(seq 1 12); do
-            if curl -fsSL https://interactive.skunkworks.africa/ -o /tmp/home.html && grep -q 'data-viewer' /tmp/home.html; then break; fi
-            sleep 10
-          done
-          curl -fsSL https://interactive.skunkworks.africa/ -o /tmp/home.html
-          grep -q 'data-viewer' /tmp/home.html
-          curl -fsSL https://interactive.skunkworks.africa/industries/local-retail/ -o /tmp/retail.html
-          grep -q 'data-viewer' /tmp/retail.html
-          curl -fsSL https://interactive.skunkworks.africa/sitemap.xml -o /tmp/sitemap.xml
-          grep -q 'https://interactive.skunkworks.africa/industries/local-retail/' /tmp/sitemap.xml
-          curl -fsSL https://interactive.skunkworks.africa/assets/favicon-black.png -o /tmp/favicon.png
-          test -s /tmp/favicon.png
-          curl -fsSL https://interactive.skunkworks.africa/search-index.json -o /tmp/search-index.json
-          grep -q 'local-retail' /tmp/search-index.json
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: interactive-dist
+          path: dist/
+      - name: Verify every production page and asset
+        run: node scripts/verify-production.mjs
+  search-notification:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: interactive-dist
+          path: dist/
+      - name: Notify participating search engines after verified deployment
+        env:
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
+        run: node scripts/submit-indexnow.mjs
