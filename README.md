@@ -45,6 +45,14 @@ The renderer uses schematic box geometry, not photorealistic models. Configurati
 
 ## Release and deployment
 
-Quality CI validates and retains the built site artifact; it does **not** publish it. Configure GitHub Pages to use GitHub Actions, review the required checks and enable a dedicated deployment workflow for the validated artifact. Verify DNS ownership, the existing CNAME, HTTPS and all public routes before linking the corporate gateway to the subdomain. See https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site.
+Quality CI validates and retains the built site artifact. On main it also deploys the validated dist/ artifact using GitHub Pages. Set Settings → Pages → Source to GitHub Actions and retain the custom domain. After switching the source, run Interactive quality on main if necessary. The deployment job checks that public URLs serve generated HTML rather than the README. Verify DNS ownership, the existing CNAME, HTTPS and all public routes before linking the corporate gateway to the subdomain. See https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site.
 
 WebGPU, Canvas 2D, WebXR, high-fidelity models, account authentication, persistence, quotation/CRM integration and subscriptions are future implementation phases. Do not treat proposed routes as active customer services. Keep real healthcare, resident and commercial data out of public demonstrations.
+
+## Discovery release
+
+The build now generates 32 navigable routes, including 30 public indexable pages, page-specific metadata, structured data, official icon variants, search and sitemaps. WebGL viewers play a short 4.2-second rotation with pause and reduced-motion controls; industry pages include concept illustrations. Advanced models and rendering adapters remain separate work. The static demos do not claim to implement live services.
+
+The twelve templates now have distinct three-step fictional business workflows and unique schematic illustrations. Canvas 2D supplies a supplementary progress visual; the native progress indicator remains accessible without Canvas. Theme preference is shared with the corporate site on the same parent domain, not an authentication session. WebGPU and WebXR are still future work.
+
+Release configuration and Google/Bing/IndexNow instructions: [release and discovery guide](docs/release-and-discovery.md).
