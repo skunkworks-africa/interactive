@@ -36,6 +36,21 @@ try{
  const fallback=await browser.newPage();await fallback.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type==="webgl"?null:original.call(this,type,...args);};});
  await fallback.goto(origin+"/industries/logistics/",{waitUntil:"networkidle"});assert.equal(await fallback.locator("[data-scene-svg]").isVisible(),true);await fallback.locator("[data-asset-list] button").nth(1).click();assert.match(await fallback.locator("[data-asset-detail]").textContent(),/Transit vehicle/);await fallback.close();
  const sample=await browser.newPage({reducedMotion:"reduce"});await sample.goto(origin+"/industries/local-retail/",{waitUntil:"networkidle"});const wf=sample.locator("[data-workflow]");await wf.locator("input[type=number]").fill("3");await wf.locator("input[type=number]").dispatchEvent("change");await wf.locator("[data-workflow-next]").click();assert.match(await wf.locator("[data-workflow-status]").textContent(),/Sample basket/);assert.equal(await wf.locator("progress").getAttribute("value"),"2");await wf.locator("[data-workflow-reset]").click();assert.equal(await wf.locator("progress").getAttribute("value"),"1");await sample.locator("[data-theme-choice]").selectOption("dark");assert.equal(await sample.locator("html").getAttribute("data-theme"),"dark");await sample.reload();assert.equal(await sample.locator("html").getAttribute("data-theme"),"dark");await sample.close();
+ // The workflow reset must restore both the selected finish and the rendered scene.
+ for(const disableGL of [false,true]){
+  const automotive=await browser.newPage({reducedMotion:"reduce"});
+  if(disableGL)await automotive.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type==="webgl"?null:original.call(this,type,...args);};});
+  await automotive.goto(origin+"/industries/automotive/",{waitUntil:"networkidle"});
+  const workflow=automotive.locator("[data-workflow]"),selected=automotive.locator('[data-scene-svg] rect[stroke-width="4"]');
+  await workflow.locator("select").selectOption("2");
+  assert.match(await workflow.locator("[data-workflow-status]").textContent(),/Graphite/);
+  assert.equal(await selected.getAttribute("fill"),"#15171a");
+  await workflow.locator("[data-workflow-reset]").click();
+  assert.equal(await workflow.locator("select").inputValue(),"0");
+  assert.match(await workflow.locator("[data-workflow-status]").textContent(),/Skunk blue/);
+  assert.equal(await selected.getAttribute("fill"),"#1e6bd0","Reset must restore the scene accent");
+  await automotive.close();
+ }
  const nojs=await browser.newPage({javaScriptEnabled:false});await nojs.goto(origin+"/builder/");assert.equal(await nojs.locator("[data-scene-svg]").isVisible(),true);assert.equal(await nojs.locator("#business-name").isDisabled(),true);await nojs.close();
  console.log("Responsive, theme, builder, WebGL loss/restoration, fallback and no-JavaScript checks passed.");
 }finally{await browser.close();}

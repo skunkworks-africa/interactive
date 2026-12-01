@@ -258,7 +258,7 @@ function mountWorkflow(root,id,{onAccent=()=>{},enabled=true}={}){
  let step=0,quantity=1;const money=new Intl.NumberFormat("en-ZA",{style:"currency",currency:"ZAR"});
  const update=(applyAccent=false)=>{const state=scenarioState(id,Number(select.value),quantity,step);progress.value=step+1;status.textContent=state.stage+" · "+state.option+" · "+state.outcome+(state.total===null?"":" · Sample basket "+money.format(state.total/100));forward.disabled=step===w.stages.length-1;if(applyAccent&&state.accent)onAccent(state.accent);try{const ctx=canvas.getContext("2d");if(!ctx){canvas.hidden=true;return;}const cell=canvas.width/w.stages.length;ctx.clearRect(0,0,canvas.width,canvas.height);for(let i=0;i<w.stages.length;i++){ctx.fillStyle=i<=step?"#1e6bd0":"#d8dee8";ctx.fillRect(i*cell+5,10,cell-10,28);ctx.fillStyle=i<=step?"#ffffff":"#03033a";ctx.font="bold 16px sans-serif";ctx.textAlign="center";ctx.fillText(String(i+1),i*cell+cell/2,29);}}catch{canvas.hidden=true;}};
  const change=()=>{step=0;quantity=Math.max(1,Math.min(9,Math.trunc(Number(qty.value)||1)));qty.value=String(quantity);update(true);};
- const next=()=>{step=Math.min(step+1,w.stages.length-1);update();};const restart=()=>{step=0;quantity=1;select.value="0";qty.value="1";update();};
+ const next=()=>{step=Math.min(step+1,w.stages.length-1);update();};const restart=()=>{step=0;quantity=1;select.value="0";qty.value="1";update(true);};
  select.addEventListener("change",change);qty.addEventListener("change",change);forward.addEventListener("click",next);reset.addEventListener("click",restart);update();
  return()=>{select.removeEventListener("change",change);qty.removeEventListener("change",change);forward.removeEventListener("click",next);reset.removeEventListener("click",restart);};
 }
