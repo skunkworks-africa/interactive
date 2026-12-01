@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "version": "1.0.0",
+  "id": "manufacturing",
+  "name": "Manufacturing",
+  "audience": "Factories and industrial facilities",
+  "hook": "Explore equipment and inspection workflows.",
+  "demoMode": true,
+  "rendering": {
+    "preferred": "webgl",
+    "fallback": "svg"
+  },
+  "modules": [
+    "scene",
+    "directory",
+    "summary"
+  ],
+  "assets": [
+    {
+      "id": "asset-1",
+      "name": "Production line",
+      "status": "Running",
+      "description": "Fictional machine status; not connected telemetry.",
+      "x": -3,
+      "z": 0,
+      "size": [
+        3,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "asset-2",
+      "name": "Storage unit",
+      "status": "Inspection due",
+      "description": "Sample material storage inspection.",
+      "x": 0,
+      "z": 1,
+      "size": [
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "asset-3",
+      "name": "Control station",
+      "status": "Operational",
+      "description": "Illustrative control room with no live connection.",
+      "x": 3,
+      "z": -1,
+      "size": [
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}

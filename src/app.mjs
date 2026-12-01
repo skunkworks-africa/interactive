@@ -14,7 +14,7 @@ function boot(){
  form.addEventListener("submit",e=>{e.preventDefault();update();});
  const removeLogo=()=>{if(logoUrl)URL.revokeObjectURL(logoUrl);logoUrl=null;logo.removeAttribute("src");logo.hidden=true;};
  form.elements.logo.addEventListener("change",()=>{removeLogo();const file=form.elements.logo.files[0];if(!file)return;if(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>2*1024*1024){err.textContent="Choose a PNG, JPEG or WebP logo of up to 2 MB.";form.elements.logo.value="";return;}logoUrl=URL.createObjectURL(file);logo.onload=()=>{logo.hidden=false;};logo.onerror=()=>{removeLogo();form.elements.logo.value="";err.textContent="The selected image could not be opened.";};logo.src=logoUrl;});
- form.addEventListener("reset",()=>{removeLogo();setTimeout(update,0);});window.addEventListener("pagehide",()=>{if(cleanup)cleanup();removeLogo();},{once:true});
+ form.addEventListener("reset",()=>{removeLogo();setTimeout(update,0);});window.addEventListener("pagehide",e=>{if(!e.persisted){if(cleanup)cleanup();removeLogo();}});
  update();
 }
 boot();

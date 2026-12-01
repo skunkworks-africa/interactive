@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "version": "1.0.0",
+  "id": "estate-management",
+  "name": "Estate management",
+  "audience": "Body corporates and estates",
+  "hook": "See maintenance and assets in one place.",
+  "demoMode": true,
+  "rendering": {
+    "preferred": "webgl",
+    "fallback": "svg"
+  },
+  "modules": [
+    "scene",
+    "directory",
+    "summary"
+  ],
+  "assets": [
+    {
+      "id": "asset-1",
+      "name": "Water supply",
+      "status": "Inspection due",
+      "description": "Sample water supply near Block A; review the inspection requirement.",
+      "x": -3,
+      "z": 0,
+      "size": [
+        3,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "asset-2",
+      "name": "Access gate",
+      "status": "Service due",
+      "description": "Sample gate motor maintenance task.",
+      "x": 0,
+      "z": 1,
+      "size": [
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "asset-3",
+      "name": "Parking lighting",
+      "status": "Operational",
+      "description": "Sample lighting asset with no open issue.",
+      "x": 3,
+      "z": -1,
+      "size": [
+        2,
+        2,
+        3
+      ]
+    }
+  ]
+}

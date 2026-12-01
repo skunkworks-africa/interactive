@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "version": "1.0.0",
+  "id": "telecommunications",
+  "name": "Telecommunications",
+  "audience": "ISPs and infrastructure installers",
+  "hook": "Visualise infrastructure without climbing a tower.",
+  "demoMode": true,
+  "rendering": {
+    "preferred": "webgl",
+    "fallback": "svg"
+  },
+  "modules": [
+    "scene",
+    "directory",
+    "summary"
+  ],
+  "assets": [
+    {
+      "id": "asset-1",
+      "name": "Access node",
+      "status": "Operational",
+      "description": "Sample network access asset.",
+      "x": -3,
+      "z": 0,
+      "size": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "asset-2",
+      "name": "Tower",
+      "status": "Inspection due",
+      "description": "Fictional tower inspection schedule.",
+      "x": 0,
+      "z": 1,
+      "size": [
+        1,
+        4,
+        1
+      ]
+    },
+    {
+      "id": "asset-3",
+      "name": "Distribution point",
+      "status": "Operational",
+      "description": "Example distribution equipment.",
+      "x": 3,
+      "z": -1,
+      "size": [
+        3,
+        1,
+        2
+      ]
+    }
+  ]
+}

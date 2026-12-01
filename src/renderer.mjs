@@ -23,7 +23,7 @@ function createViewer(root,template,config){
  summary.textContent=template.assets.length+" fictional assets • "+template.name;
  summary.hidden=!config.modules.includes("summary");
  scene.hidden=!config.modules.includes("scene");
- root.querySelector("[data-directory]").hidden=!config.modules.includes("directory");
+ root.querySelector("[data-directory]").hidden=!config.modules.includes("directory")&&!config.modules.includes("scene");
  const lost=e=>{e.preventDefault();program=null;buffer=null;fallback();};
  canvas.addEventListener("webglcontextlost",lost);canvas.addEventListener("webglcontextrestored",initGL);
  const rotate=e=>{const b=e.target.closest("button[data-angle]");if(b){yaw+=Number(b.dataset.angle);drawGL();}};controls.addEventListener("click",rotate);

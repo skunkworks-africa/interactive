@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "version": "1.0.0",
+  "id": "local-retail",
+  "name": "Local retail",
+  "audience": "Spaza shops and second-hand shops",
+  "hook": "Bring the shop into your customer's pocket.",
+  "demoMode": true,
+  "rendering": {
+    "preferred": "webgl",
+    "fallback": "svg"
+  },
+  "modules": [
+    "scene",
+    "directory",
+    "summary"
+  ],
+  "assets": [
+    {
+      "id": "asset-1",
+      "name": "Pantry shelf",
+      "status": "12 items",
+      "description": "Fictional pantry stock for browsing.",
+      "x": -3,
+      "z": 0,
+      "size": [
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "id": "asset-2",
+      "name": "Household shelf",
+      "status": "8 items",
+      "description": "Fictional household products for browsing.",
+      "x": 0,
+      "z": 1,
+      "size": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "asset-3",
+      "name": "Collection counter",
+      "status": "Open",
+      "description": "Example collection and ordering point.",
+      "x": 3,
+      "z": -1,
+      "size": [
+        3,
+        1,
+        1
+      ]
+    }
+  ]
+}

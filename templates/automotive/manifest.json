@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "version": "1.0.0",
+  "id": "automotive",
+  "name": "Automotive",
+  "audience": "Dealerships and used-car retailers",
+  "hook": "Explore the vehicle before visiting the showroom.",
+  "demoMode": true,
+  "rendering": {
+    "preferred": "webgl",
+    "fallback": "svg"
+  },
+  "modules": [
+    "scene",
+    "directory",
+    "summary"
+  ],
+  "assets": [
+    {
+      "id": "asset-1",
+      "name": "Vehicle A",
+      "status": "Demo model",
+      "description": "Illustrative compact vehicle, not an actual listing.",
+      "x": -3,
+      "z": 0,
+      "size": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "asset-2",
+      "name": "Vehicle B",
+      "status": "Demo model",
+      "description": "Illustrative utility vehicle, not an actual listing.",
+      "x": 0,
+      "z": 1,
+      "size": [
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "asset-3",
+      "name": "Display bay",
+      "status": "Available",
+      "description": "Example vehicle configuration and showroom space.",
+      "x": 3,
+      "z": -1,
+      "size": [
+        3,
+        1,
+        2
+      ]
+    }
+  ]
+}

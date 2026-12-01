@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "version": "1.0.0",
+  "id": "property",
+  "name": "Property",
+  "audience": "Estate agents and landlords",
+  "hook": "Explore the space before you drive there.",
+  "demoMode": true,
+  "rendering": {
+    "preferred": "webgl",
+    "fallback": "svg"
+  },
+  "modules": [
+    "scene",
+    "directory",
+    "summary"
+  ],
+  "assets": [
+    {
+      "id": "asset-1",
+      "name": "Living area",
+      "status": "Example layout",
+      "description": "Illustrative living space; dimensions are not a surveyed plan.",
+      "x": -3,
+      "z": 0,
+      "size": [
+        3,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "asset-2",
+      "name": "Bedroom",
+      "status": "Example layout",
+      "description": "Illustrative bedroom area.",
+      "x": 0,
+      "z": 1,
+      "size": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "asset-3",
+      "name": "Kitchen",
+      "status": "Example layout",
+      "description": "Illustrative kitchen and fitted storage.",
+      "x": 3,
+      "z": -1,
+      "size": [
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}

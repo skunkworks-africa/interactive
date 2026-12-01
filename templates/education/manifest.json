@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "version": "1.0.0",
+  "id": "education",
+  "name": "Education",
+  "audience": "Training providers and workshops",
+  "hook": "Practise the process before the real task.",
+  "demoMode": true,
+  "rendering": {
+    "preferred": "webgl",
+    "fallback": "svg"
+  },
+  "modules": [
+    "scene",
+    "directory",
+    "summary"
+  ],
+  "assets": [
+    {
+      "id": "asset-1",
+      "name": "Learning station",
+      "status": "Module 1",
+      "description": "Illustrative equipment familiarisation activity.",
+      "x": -3,
+      "z": 0,
+      "size": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "asset-2",
+      "name": "Practice station",
+      "status": "Module 2",
+      "description": "Fictional practical training scenario.",
+      "x": 0,
+      "z": 1,
+      "size": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "asset-3",
+      "name": "Review station",
+      "status": "Module 3",
+      "description": "Example guided review and reflection.",
+      "x": 3,
+      "z": -1,
+      "size": [
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}
