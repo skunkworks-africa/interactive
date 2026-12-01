@@ -52,3 +52,5 @@ WebGPU, Canvas 2D, WebXR, high-fidelity models, account authentication, persiste
 ## Discovery release
 
 The build now generates 32 navigable routes, including 30 public indexable pages, page-specific metadata, structured data, official icon variants, search and sitemaps. WebGL viewers play a short 4.2-second rotation with pause and reduced-motion controls; industry pages include concept illustrations. Advanced models and rendering adapters remain separate work. The static demos do not claim to implement live services.
+
+The twelve templates now have distinct three-step fictional business workflows and unique schematic illustrations. Canvas 2D supplies a supplementary progress visual; the native progress indicator remains accessible without Canvas. Theme preference is shared with the corporate site on the same parent domain, not an authentication session. WebGPU and WebXR are still future work.

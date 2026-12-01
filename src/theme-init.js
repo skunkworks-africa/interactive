@@ -1,0 +1,2 @@
+/* Shared non-sensitive theme preference; never stores identity or session tokens. */
+(()=>{let value="system";try{const cookie=document.cookie.match(/(?:^|;\s*)skunkworks-theme=(system|light|dark)(?:;|$)/)?.[1];value=cookie||localStorage.getItem("skunkworks-theme")||"system";}catch{}if(value==="light"||value==="dark")document.documentElement.dataset.theme=value;else delete document.documentElement.dataset.theme;})();
