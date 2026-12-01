@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "version": "1.0.0",
+  "id": "events-and-hospitality",
+  "name": "Events & hospitality",
+  "audience": "Venues, events and hospitality teams",
+  "hook": "Explore the venue before the event.",
+  "demoMode": true,
+  "rendering": {
+    "preferred": "webgl",
+    "fallback": "svg"
+  },
+  "modules": [
+    "scene",
+    "directory",
+    "summary"
+  ],
+  "assets": [
+    {
+      "id": "asset-1",
+      "name": "Reception",
+      "status": "Open",
+      "description": "Example welcome and check-in area.",
+      "x": -3,
+      "z": 0,
+      "size": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "asset-2",
+      "name": "Main venue",
+      "status": "Example layout",
+      "description": "Illustrative arrangement for event planning.",
+      "x": 0,
+      "z": 1,
+      "size": [
+        3,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "asset-3",
+      "name": "Service area",
+      "status": "Available",
+      "description": "Sample catering and service zone.",
+      "x": 3,
+      "z": -1,
+      "size": [
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}

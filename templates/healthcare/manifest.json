@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "version": "1.0.0",
+  "id": "healthcare",
+  "name": "Healthcare",
+  "audience": "Clinics and remote care providers",
+  "hook": "Make care pathways easier to understand.",
+  "demoMode": true,
+  "rendering": {
+    "preferred": "webgl",
+    "fallback": "svg"
+  },
+  "modules": [
+    "scene",
+    "directory",
+    "summary"
+  ],
+  "assets": [
+    {
+      "id": "asset-1",
+      "name": "Reception",
+      "status": "Information",
+      "description": "Illustrative patient navigation and appointment information.",
+      "x": -3,
+      "z": 0,
+      "size": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "asset-2",
+      "name": "Consultation room",
+      "status": "Information",
+      "description": "Example room orientation; no patient records.",
+      "x": 0,
+      "z": 1,
+      "size": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "asset-3",
+      "name": "Education station",
+      "status": "Information",
+      "description": "Illustrative health education; not medical diagnosis.",
+      "x": 3,
+      "z": -1,
+      "size": [
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}

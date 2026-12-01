@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "version": "1.0.0",
+  "id": "commodity-trading",
+  "name": "Commodity trading",
+  "audience": "Traders and supply-chain teams",
+  "hook": "Explore the physical journey behind a trade.",
+  "demoMode": true,
+  "rendering": {
+    "preferred": "webgl",
+    "fallback": "svg"
+  },
+  "modules": [
+    "scene",
+    "directory",
+    "summary"
+  ],
+  "assets": [
+    {
+      "id": "asset-1",
+      "name": "Storage depot",
+      "status": "Sample stock",
+      "description": "Fictional commodity inventory; no live pricing.",
+      "x": -3,
+      "z": 0,
+      "size": [
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "asset-2",
+      "name": "Transport hub",
+      "status": "In transit",
+      "description": "Example freight movement.",
+      "x": 0,
+      "z": 1,
+      "size": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "asset-3",
+      "name": "Delivery terminal",
+      "status": "Scheduled",
+      "description": "Example destination and delivery status.",
+      "x": 3,
+      "z": -1,
+      "size": [
+        3,
+        2,
+        2
+      ]
+    }
+  ]
+}
