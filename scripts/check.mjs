@@ -8,7 +8,7 @@ async function check(){
  const read=p=>fs.readFile(path.join(root,p),"utf8");
  const map=JSON.parse(await read("site-map.json")),sitemap=await read("sitemap.xml");
  assert.equal(map.origin,"https://interactive.skunkworks.africa");
- assert.equal(map.routes.length,29);
+ assert.equal(map.routes.length,30);
  assert.equal(new Set(map.routes.map(p=>p.route)).size,map.routes.length);
  const indexed=Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1]);
  assert.deepEqual(indexed,map.routes.filter(p=>p.indexable).map(p=>map.origin+p.route));
